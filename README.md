@@ -2,10 +2,10 @@
 
 ## Equipe
 
-- [Membre 1] -  Rôle/Fonctionnalité
+- [Membre 1 toolin] -  Rôle/Fonctionnalité
 - [Membre 2: charles] - Rôle/Fonctionnalité
 - [Membre 3: zamzam] - Rôle/Fonctionnalité
-- [Membre 4] - Rôle/Fonctionnalité
+- [Membre 4 francis] - Rôle/Fonctionnalité
 
 ## Installation
 
