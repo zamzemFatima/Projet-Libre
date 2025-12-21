@@ -51,7 +51,21 @@ def retirer_objet():  #ne prend aucune valeur le temps que l'interface appele la
         objet_a_retirer = input("Quel objet voulez vous retirer de cette section?: ")
         for objet in main.entrepot[section]:
             if objet["nom"].lower() == objet_a_retirer.lower():
-                main.entrepot[section].remove(objet)
+                quantite_a_retirer = ""
+                while True:
+                    quantite_a_retirer = input("Quelle quantite voulez vous retirer?: ")
+                    if not quantite_a_retirer.isdigit():
+                        print("Veuillez entrer un nombre positif")
+                    else:
+                        quantite_a_retirer = int(quantite_a_retirer)
+                        break
+                if objet["quantite"] < quantite_a_retirer:  #verifie la quantitee disponible
+                    print("Quantitée insuffisante dans la section")
+                    return
+                else:
+                    objet["quantite"] -= quantite_a_retirer
+                if objet["quantite"] == 0:  #supprime l'objet si la quantitee = 0
+                    main.entrepot[section].remove(objet) 
                 print(f"{objet_a_retirer} a été retiré de la section {section}")
                 trouver = True
         if trouver == False:    
@@ -96,7 +110,6 @@ def deplacer_objet():  #ecrite ainsi en attente qu'elle soit appelée avec des v
                 print("Quantitee initiale insuffisante, annulation de l'operation") #verifie qu'il y a assé de quantitée dans l'article
             elif  montant_initial >= 0:
                 trouver = False
-                print(main.entrepot[destination])
                 if destination in main.entrepot:
                     for index_destination, objet in enumerate(main.entrepot[destination]):
                         if objet["nom"].lower() == objet_a_deplacer.lower():
@@ -123,8 +136,8 @@ def afficher_entrepot():  #fonction ecrite par Charles, merci Charles!
             print(f"  - Nom: {o['nom']} (Quantitée: {o['quantite']})")
 
 
-# deplacer_objet()
-# afficher_entrepot()
+retirer_objet()
+afficher_entrepot()
 
 
 
