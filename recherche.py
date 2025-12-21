@@ -1,4 +1,3 @@
-import main
 # affiche la section et quantite de l<article entree
 def recherche_article(entrepot, article):
     trouver = False
