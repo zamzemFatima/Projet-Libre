@@ -36,16 +36,16 @@ def ajouter_objet():
     main.entrepot[location].append({"nom": nom, "quantite": int(quantite)})
 
 
-def retirer_objet():
+def retirer_objet(): #ajouter quantitee a supprimer
     trouver = False
     section = ""
     while not section in main.entrepot:
-        section = input("Dans quelle section l'objet a supprimer se trouve: ").upper()
+        section = input("Dans quelle section l'objet a supprimer se trouve?: ").upper()
         if not section in main.entrepot:
             print(f"Veillez entrer une valeur entre A à {main.lettres[main.nb_rangees-1]} et 1 à {main.nb_sections}")
     recherche.recherche_articles_dans_section(main.entrepot , section)
     if len(main.entrepot[section]) > 0:
-        objet_a_retirer = input("Quel objet voulez vous retirer de cette section: ")
+        objet_a_retirer = input("Quel objet voulez vous retirer de cette section?: ")
         for objet in main.entrepot[section]:
             if objet["nom"].lower() == objet_a_retirer.lower():
                 main.entrepot[section].remove(objet)
@@ -68,26 +68,38 @@ def auto_retirer_objet(section, objet):
 
 
 
-def deplacer_objet():
+def deplacer_objet(): #ajouter quantitee a deplacer
+    Trouver = False
     section = ""
     while not section in main.entrepot:
         section = input("Entrez quelle section se trouve l'objet a deplacer: ").upper()
         if not section in main.entrepot:
             print(f"Veillez entrer une valeur entre A à {main.lettres[main.nb_rangees-1]} et 1 à {main.nb_sections}")
     recherche.recherche_articles_dans_section(main.entrepot , section)
+    if len(main.entrepot[section]) > 0:
+        objet_a_deplacer = input("Quel objet voulez vous deplacer?: ")
+        for objet in main.entrepot[section]:
+            if objet["nom"].lower() == objet_a_deplacer.lower():
+                print(f"Nom: {objet["nom"]} Quantite: {objet["quantite"]}")
+                nom_objet_a_deplacer = objet["nom"]
+                quantite_objet_a_deplacer = objet["quantite"]
+                trouver = True
+        if trouver == True:    
+            destination = ""
+            while not destination in main.entrepot:
+                destination = input("Quelle est la destination de l'objet?: ").upper()
+                if not destination in main.entrepot:
+                    print(f"Veillez entrer une valeur entre A à {main.lettres[main.nb_rangees-1]} et 1 à {main.nb_sections}")
+            auto_ajouter_objet(destination, nom_objet_a_deplacer, quantite_objet_a_deplacer)
+        else:            
+            print(f"{objet_a_deplacer} n'existe pas dans la section: {section}")
+    else:
+        print("Cette section est vide")
 
 
-    objet_a_deplacer = input("Quel objet voulez vous deplacer de cette section: ")
 
-    
-    
-    
-    
-    
-    section_arrivee = input("Dans quelle section voulez vous envoyer cet objet: ")
+    # section_arrivee = input("Dans quelle section voulez vous envoyer cet objet: ")
 
-    auto_retirer_objet(section, objet_a_deplacer)
-    auto_ajouter_objet(section_arrivee, objet, quantite)
 
 
     # nom_a_retirer = input("Quel objet voulez vous supprimer: ")
@@ -104,8 +116,6 @@ def deplacer_objet():
 
 
 
-def deplacer_objet():
-    pass
 
 def afficher_entrepot():
     for section, objets in main.entrepot.items():
@@ -115,17 +125,13 @@ def afficher_entrepot():
 
 
 
+deplacer_objet()
+afficher_entrepot()
 
-retirer_objet()
-
-# ajouter_objet()
-# afficher_entrepot()
 
 #deplacer article
 #verifier si la cible du deplacement est vide
 #afficher ce qu'il y a dans la cible si elle n'Est pas vide
-
-
 #supprimer article de la location
 
 
