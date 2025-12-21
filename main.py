@@ -37,11 +37,11 @@ while True:
     choix = input("Votre choix : ")
 
     if choix == "1":
-        operations.afficher_entrepot()
+        operations.afficher_entrepot(entrepot)
     elif choix == "2":
-        operations.ajouter_objet()
+        operations.ajouter_objet(entrepot, lettres, nb_rangees, nb_sections)
     elif choix == "3":
-        operations.retirer_objet()
+        operations.retirer_objet(entrepot, lettres, nb_rangees, nb_sections)
     elif choix == "4":
         recherche.recherche_article(entrepot, "Palette")
     elif choix == "5":
