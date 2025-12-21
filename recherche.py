@@ -8,7 +8,7 @@ def recherche_article(entrepot, article):
                 print(f"\nLe produit [{article}] se trouve dans la section: {section} - quantité: {objet["quantite"]}")
                 trouver = True
     if not trouver:
-        print(f"\nLe produit: {article} n'a pas été ajouté dans l'entropt! ")
+        print(f"\nLe produit: {article} n'a pas été ajouté dans l'entrepot! ")
 
 # affiche tous les articles d<une section entree
 def recherche_articles_dans_section(entrepot, section):
