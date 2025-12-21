@@ -13,10 +13,22 @@ for i in range(nb_rangees):
 
 
 #---------------TEST--------------
-entrepot["A1"].append({"nom": "Palette", "quantite": 12})
-entrepot["A1"][0]["quantite"] -= 2
+entrepot["A1"].append({"nom": "Palette", "quantite": 12})  #ajouts gracieusetee de charles
+entrepot["A1"].append({"nom": "Vis", "quantite": 50})
+entrepot["A1"].append({"nom": "Clou", "quantite": 120})
+entrepot["A1"].append({"nom": "Boulon", "quantite": 75})
+entrepot["A1"].append({"nom": "Écrou", "quantite": 200})
+entrepot["A1"].append({"nom": "Rondelle", "quantite": 180})
+ 
+entrepot["A2"].append({"nom": "Tournevis", "quantite": 15})
+entrepot["A2"].append({"nom": "Marteau", "quantite": 8})
+entrepot["A2"].append({"nom": "Scie", "quantite": 12})
+ 
+entrepot["B1"].append({"nom": "Perceuse", "quantite": 5})
+entrepot["B1"].append({"nom": "Clé anglaise", "quantite": 20})
+# entrepot["A1"][0]["quantite"] -= 2
 
-for section, objets in entrepot.items():
-    print(section)
-    for o in objets:
-        print(f"  - {o['nom']} ({o['quantite']})")
+# for section, objets in entrepot.items():
+#     print(section)
+#     for o in objets:
+#         print(f"  - {o['nom']} ({o['quantite']})")
