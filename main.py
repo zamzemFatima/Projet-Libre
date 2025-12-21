@@ -1,3 +1,8 @@
+import recherche
+import operations
+import interface
+
+
 entrepot = {}
 
 nb_rangees = 3
@@ -26,9 +31,21 @@ entrepot["A2"].append({"nom": "Scie", "quantite": 12})
  
 entrepot["B1"].append({"nom": "Perceuse", "quantite": 5})
 entrepot["B1"].append({"nom": "Clé anglaise", "quantite": 20})
-# entrepot["A1"][0]["quantite"] -= 2
 
-# for section, objets in entrepot.items():
-#     print(section)
-#     for o in objets:
-#         print(f"  - {o['nom']} ({o['quantite']})")
+while True:
+    print(interface.choix)
+    choix = input("Votre choix : ")
+
+    if choix == "1":
+        operations.afficher_entrepot()
+    elif choix == "2":
+        operations.ajouter_objet()
+    elif choix == "3":
+        operations.retirer_objet()
+    elif choix == "4":
+        recherche.recherche_article(entrepot, "Palette")
+    elif choix == "5":
+        print("Au revoir")
+        break
+    else:
+        print("Choix introuvable")
