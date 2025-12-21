@@ -20,7 +20,6 @@ import recherche
 #     #     code_article = input("Entrez le code de l'article: ")
 ##    -----------------------------    ##
 
-
 def ajouter_objet():
     nom = input("Entrez le nom de l'objet a ajouter: ")
     quantite = ""
@@ -34,6 +33,10 @@ def ajouter_objet():
         if not location in main.entrepot:
             print(f"Veillez entrer une valeur entre A à {main.lettres[main.nb_rangees-1]} et 1 à {main.nb_sections}")
     main.entrepot[location].append({"nom": nom, "quantite": int(quantite)})
+
+
+def silent_ajouter_objet(section, nom, quantite): #fonction jumelle a ajouter_objet sans la logique de vereification et les prompts
+    main.entrepot[section].append({"nom": nom, "quantite": int(quantite)})
 
 
 def retirer_objet(): #ajouter quantitee a supprimer
@@ -57,17 +60,6 @@ def retirer_objet(): #ajouter quantitee a supprimer
         print("Cette section est vide")
 
 
-
-def auto_ajouter_objet(section, nom, quantite):
-    main.entrepot[section].append({"nom": nom, "quantite": int(quantite)})
-
-def auto_retirer_objet(section, objet):
-    for objet in main.entrepot[section]:
-        if objet["nom"].lower() == objet.lower():
-            main.entrepot[section].remove(objet)
-
-
-
 def deplacer_objet(): #ajouter quantitee a deplacer
     Trouver = False
     section = ""
@@ -78,11 +70,12 @@ def deplacer_objet(): #ajouter quantitee a deplacer
     recherche.recherche_articles_dans_section(main.entrepot , section)
     if len(main.entrepot[section]) > 0:
         objet_a_deplacer = input("Quel objet voulez vous deplacer?: ")
-        for objet in main.entrepot[section]:
+        for index, objet in enumerate(main.entrepot[section]):
             if objet["nom"].lower() == objet_a_deplacer.lower():
                 print(f"Nom: {objet["nom"]} Quantite: {objet["quantite"]}")
                 nom_objet_a_deplacer = objet["nom"]
-                quantite_objet_a_deplacer = objet["quantite"]
+                montant_initial = objet["quantite"]
+                index_objet = index
                 trouver = True
         if trouver == True:    
             destination = ""
@@ -90,48 +83,48 @@ def deplacer_objet(): #ajouter quantitee a deplacer
                 destination = input("Quelle est la destination de l'objet?: ").upper()
                 if not destination in main.entrepot:
                     print(f"Veillez entrer une valeur entre A à {main.lettres[main.nb_rangees-1]} et 1 à {main.nb_sections}")
-            auto_ajouter_objet(destination, nom_objet_a_deplacer, quantite_objet_a_deplacer)
+            montant_a_deplacer = 0
+            while montant_a_deplacer == 0:
+                input_montant_a_deplacer = input("Quelle quantitee voulez vous deplacer? ")
+                if input_montant_a_deplacer.isdigit() and int(input_montant_a_deplacer) > 0:
+                    montant_a_deplacer = int(input_montant_a_deplacer)                    
+                else:
+                    print("Veuillez entrer un chiffre positif")
+            montant_a_deplacer = int(input_montant_a_deplacer)
+            montant_initial -= montant_a_deplacer
+            if montant_initial < 0:
+                print("Quantitee initiale insuffisante, annulation de l'operation")
+            elif  montant_initial >= 0:
+                trouver = False
+                print(main.entrepot[destination])
+                if destination in main.entrepot:
+                    for index_destination, objet in enumerate(main.entrepot[destination]):
+                        if objet["nom"].lower() == objet_a_deplacer.lower():
+                            main.entrepot[section][index_objet]["quantite"] = montant_initial
+                            main.entrepot[section][index_destination]["quantite"] += montant_a_deplacer
+                            break
+                    else:
+                        silent_ajouter_objet(destination, nom_objet_a_deplacer, montant_a_deplacer) #nouvel objet nouvelle quantitee
+                        main.entrepot[section][index_objet]["quantite"] = montant_initial#ajuster quantitee sur objet initial en utilisant l<index
+            if  montant_initial == 0:
+                main.entrepot[section].pop(index_objet) #supprimier l'objet initial
+            print(f"{montant_a_deplacer} {objet_a_deplacer} on été déplacés de {section} vers {destination}")
+            
         else:            
             print(f"{objet_a_deplacer} n'existe pas dans la section: {section}")
     else:
         print("Cette section est vide")
 
 
-
-    # section_arrivee = input("Dans quelle section voulez vous envoyer cet objet: ")
-
-
-
-    # nom_a_retirer = input("Quel objet voulez vous supprimer: ")
-    # trouver = False
-    # for section, objects in main.entrepot.items():
-    #     for objet in objects:
-    #         if objet['nom'].lower() == main.article.lower():
-    #             print(f"\nLe produit [{main.article}] se trouve dans la section: {section} - quantité: {objet["quantite"]}")
-    #             trouver = True
-    # if not trouver:
-    #     print(f"\nLe produit: {main.article} n'a pas été ajouté dans l'entrepot! ")    
-
-
-
-
-
-
-def afficher_entrepot():
+def afficher_entrepot():  #fonction ecrite par Charles, merci Charles!
     for section, objets in main.entrepot.items():
         print(f"Section: {section}")
         for o in objets:
             print(f"  - Nom: {o['nom']} (Quantitée: {o['quantite']})")
 
 
-
 deplacer_objet()
 afficher_entrepot()
 
-
-#deplacer article
-#verifier si la cible du deplacement est vide
-#afficher ce qu'il y a dans la cible si elle n'Est pas vide
-#supprimer article de la location
 
 
