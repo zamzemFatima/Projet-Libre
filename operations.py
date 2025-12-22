@@ -31,7 +31,12 @@ def ajouter_objet(entrepot, lettres, nb_rangees, nb_sections): #ne prend aucune 
         location = input("Entrez dans quelle location vous voulez ajouter l'objet: ").upper()
         if not location in entrepot:
             print(f"Veillez entrer une valeur entre A à {lettres[nb_rangees-1]} et 1 à {nb_sections}")
-    entrepot[location].append({"nom": nom, "quantite": int(quantite)})
+    for index, objet in enumerate(entrepot[location]):
+        if objet["nom"].lower() == nom.lower():
+            objet["quantite"] += int(quantite)
+            break
+        else:
+            entrepot[location].append({"nom": nom, "quantite": int(quantite)})
 
 
 def silent_ajouter_objet(entrepot, section, nom, quantite): #fonction jumelle a ajouter_objet sans la logique de vereification et les prompts
