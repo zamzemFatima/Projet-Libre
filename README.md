@@ -2,10 +2,10 @@
 
 ## Equipe
 
-- [Membre 1 toolin] -  Rôle/Fonctionnalité
-- [Membre 2: charles] - Rôle/Fonctionnalité
-- [Membre 3: zamzam] - Rôle/Fonctionnalité
-- [Membre 4 francis] - Rôle/Fonctionnalité
+- [Membre 1 Toleenn] -  Recherche, Master debugger
+- [Membre 2: Tharles] - Chef d'Orchestre, main, tests
+- [Membre 3: Zamzam] - Interface
+- [Membre 4 Francis] - Operations
 
 ## Installation
 
