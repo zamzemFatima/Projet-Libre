@@ -35,7 +35,6 @@ entrepot["B1"].append({"nom": "Clé anglaise", "quantite": 20})
 while True:
     print(interface.choix)
     choix = input("Votre choix : ")
-
     if choix == "1":
         operations.afficher_entrepot(entrepot)
     elif choix == "2":
@@ -43,8 +42,18 @@ while True:
     elif choix == "3":
         operations.retirer_objet(entrepot, lettres, nb_rangees, nb_sections)
     elif choix == "4":
-        recherche.recherche_article(entrepot, "Palette")
+        operations.deplacer_objet (entrepot, lettres, nb_rangees, nb_sections)
+
+
     elif choix == "5":
+        recherche.recherche_article(entrepot, "Palette")
+    elif choix == "6":
+        recherche.recherche_articles_dans_section(entrepot, "B3")
+    elif choix == "7":
+        recherche.recherche_sections_vides(entrepot)
+    elif choix == "8":
+        recherche.recherche_sections_nonVides(entrepot)    
+    elif choix == "9":
         print("Au revoir")
         break
     else:

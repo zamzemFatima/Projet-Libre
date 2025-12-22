@@ -116,7 +116,7 @@ def deplacer_objet(entrepot, lettres, nb_rangees, nb_sections):  #ecrite ainsi e
                             entrepot[section][index_destination]["quantite"] += montant_a_deplacer
                             break
                     else:
-                        silent_ajouter_objet(destination, nom_objet_a_deplacer, montant_a_deplacer) #nouvel objet nouvelle quantitee
+                        silent_ajouter_objet(entrepot,destination, nom_objet_a_deplacer, montant_a_deplacer) #nouvel objet nouvelle quantitee
                         entrepot[section][index_objet]["quantite"] = montant_initial#ajuster quantitee sur objet initial en utilisant l<index
             if  montant_initial == 0:
                 entrepot[section].pop(index_objet) #supprimier l'objet initial

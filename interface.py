@@ -4,8 +4,12 @@ choix = """
 # 1. Afficher l'entrepôt
 # 2. Ajouter un objet
 # 3. Retirer un objet
-# 4. Rechercher un objet
-# 5. Quitter
+# 4. déplacer un objet
+# 5. Rechercher un objet
+# 6. Recherche objet dans section
+# 7. Recherche sections vide 
+# 8. Recherche sections non vide
+# 9. Quitter
 # """
 # def menu():
 #     while True:
