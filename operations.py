@@ -31,7 +31,7 @@ def ajouter_objet(entrepot, lettres, nb_rangees, nb_sections): #ne prend aucune 
         location = input("Entrez dans quelle location vous voulez ajouter l'objet: ").upper()
         if not location in entrepot:
             print(f"Veillez entrer une valeur entre A à {lettres[nb_rangees-1]} et 1 à {nb_sections}")
-    for index, objet in enumerate(entrepot[location]):
+    for objet in (entrepot[location]):
         if objet["nom"].lower() == nom.lower():
             objet["quantite"] += int(quantite)
             break
