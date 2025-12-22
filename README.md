@@ -3,7 +3,7 @@
 ## Equipe
 
 - [Membre 1 Toleenn] -  Recherche, Master debugger
-- [Membre 2: Tharles] - Chef d'Orchestre, main, tests
+- [Membre 2: Charles] - Chef d'Orchestre, main, tests
 - [Membre 3: Zamzam] - Interface
 - [Membre 4 Francis] - Operations
 
