@@ -9,7 +9,7 @@ choix = """
 # 6. Recherche objet dans section
 # 7. Recherche sections vide 
 # 8. Recherche sections non vide
-# 9. Quitter
+# Q. Quitter
 # """
 # def menu():
 #     while True:
